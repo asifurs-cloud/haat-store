@@ -107,7 +107,7 @@ app.use((err, req, res, next) => {
   fail(res, err.name === 'ValidationError' ? 400 : 500, 'Request failed. Check your input and try again.');
 });
 
-await mongoose.connect(MONGO_URI);
+await mongoose.connect(MONGO_URI).catch(e => { console.log('DB ERROR:', e.name, e.message); process.exit(1); });
 if (!(await Product.countDocuments())) {
   await Product.insertMany([
     ['Cotton panjabi', 'Clothing', 1450, 20, '👘'], ['Jamdani saree', 'Clothing', 4200, 8, '🥻'],
