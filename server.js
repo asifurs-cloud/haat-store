@@ -5,7 +5,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
 const { MONGO_URI, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, PORT = 3000 } = process.env;
-if (!MONGO_URI || !JWT_SECRET) throw new Error('Set MONGO_URI and JWT_SECRET in .env');
+if (!MONGO_URI || !JWT_SECRET) throw new Error('Missing: MONGO_URI=' + !MONGO_URI + ' JWT_SECRET=' + !JWT_SECRET);
 const { Schema, model, isValidObjectId } = mongoose;
 
 const User = model('User', new Schema({
